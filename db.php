@@ -1,4 +1,5 @@
 <?php
+ini_set('display_errors', '1'); error_reporting(E_ALL); // TEMPORARY: remove after fixing
 require __DIR__ . '/config.php';
 require __DIR__ . '/pdo.php';
 
