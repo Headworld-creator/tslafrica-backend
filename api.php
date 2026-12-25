@@ -29,7 +29,7 @@ try {
         $row = [field('Name', 100), field('Phone', 30), field('Email', 150), field('Exam', 30), field('Format', 40), field('Message', 3000)];
         if (in_array('', $row, true) || !filter_var($row[2], FILTER_VALIDATE_EMAIL) || !preg_match('/^[+0-9 ()-]{10,}$/', $row[1])) out(['error' => 'Please check your details.'], 422);
         $ip = substr($_SERVER['HTTP_X_NF_CLIENT_CONNECTION_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '', 0, 45);
-        $q = $db->prepare('SELECT COUNT(*) FROM enquiries WHERE ip = ? AND created > NOW() - INTERVAL '1 hour'');
+        $q = $db->prepare('SELECT COUNT(*) FROM enquiries WHERE ip = ? AND created > NOW() - INTERVAL \'1 hour\'');
         $q->execute([$ip]);
         if ($q->fetchColumn() >= 10) out(['error' => 'Too many enquiries. Try again later.'], 429);
         $db->prepare('INSERT INTO enquiries (name, phone, email, exam, format, message, ip) VALUES (?,?,?,?,?,?,?)')->execute([...$row, $ip]);
